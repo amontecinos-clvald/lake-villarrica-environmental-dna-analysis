@@ -1,0 +1,33 @@
+# Conditional predictions for the selected Gamma GLM (synthetic data only).
+run_model_predictions <- function(input='outputs/05_selection/selected_model.rds', out='outputs/08_predictions') {
+  dir.create(out, recursive=TRUE, showWarnings=FALSE)
+  m <- readRDS(input)
+  d <- model.frame(m)
+  stopifnot(inherits(m,'glm'), m$converged, m$family$family=='Gamma', m$family$link=='log')
+  em <- emmeans::emmeans(m, ~ Sitio, weights='equal', data=d)
+  means <- as.data.frame(summary(em, type='response', infer=c(TRUE,FALSE)))
+  contrasts <- as.data.frame(summary(emmeans::contrast(em, method='pairwise', adjust='tukey'), type='response', infer=c(TRUE,TRUE)))
+  write.csv(means,file.path(out,'site_emmeans.csv'),row.names=FALSE)
+  write.csv(contrasts,file.path(out,'site_contrasts.csv'),row.names=FALSE)
+  vars <- intersect(c('Temp_agua','pH','O2_mgL','NH4_mgL','Ntotal_mgL','Ptotal_mgL'),names(d))
+  stopifnot(length(vars)>0)
+  effects <- do.call(rbind,lapply(vars,function(v) {
+    nd <- d[rep(1,60),,drop=FALSE]
+    for(nm in names(d)) if(is.numeric(d[[nm]])) nd[[nm]] <- mean(d[[nm]])
+    nd[[v]] <- seq(min(d[[v]]),max(d[[v]]),length.out=60)
+    pr <- predict(m,newdata=nd,type='link',se.fit=TRUE)
+    q <- qt(.975,df.residual(m))
+    data.frame(predictor=v,value=nd[[v]],estimate=exp(pr$fit),lower=exp(pr$fit-q*pr$se.fit),upper=exp(pr$fit+q*pr$se.fit),reference_site=as.character(nd$Sitio))
+  }))
+  write.csv(effects,file.path(out,'environmental_effects.csv'),row.names=FALSE)
+  obs <- model.response(d); fit <- fitted(m)
+  metrics <- data.frame(n=length(obs),RMSE=sqrt(mean((obs-fit)^2)),MAE=mean(abs(obs-fit)),evaluation='in-sample')
+  write.csv(metrics,file.path(out,'fit_metrics.csv'),row.names=FALSE)
+  png(file.path(out,'site_emmeans.png'),width=1800,height=1200,res=200)
+  plot(em,type='response') |> print()
+  dev.off()
+  p <- ggplot2::ggplot(effects,ggplot2::aes(value,estimate)) + ggplot2::geom_ribbon(ggplot2::aes(ymin=lower,ymax=upper),alpha=.2,fill='#447799') + ggplot2::geom_line(colour='#225577') + ggplot2::facet_wrap(~predictor,scales='free_x') + ggplot2::labs(x='Standardized predictor',y='Expected DNA (ng/uL)',title='Conditional environmental effects',subtitle=paste('Synthetic data; reference site',effects$reference_site[1],'; other numeric predictors at means')) + ggplot2::theme_minimal()
+  ggplot2::ggsave(file.path(out,'environmental_effects.png'),p,width=10,height=7,dpi=300)
+  print(metrics); cat('Model predictions completed:',length(vars),'environmental predictors.\n')
+  invisible(list(means=means,contrasts=contrasts,effects=effects,metrics=metrics))
+}

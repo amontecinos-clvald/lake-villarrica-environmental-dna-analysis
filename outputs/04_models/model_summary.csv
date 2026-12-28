@@ -1,0 +1,6 @@
+"model","formula","n","rank","residual_df","converged","full_rank","AIC","deviance","dispersion"
+"M0_null","DNA_ngul ~ 1",45,1,44,TRUE,TRUE,104.809138952204,19.6723781687633,0.504623770976494
+"M1_spatiotemporal","DNA_ngul ~ Dia_num + Sitio",45,6,39,TRUE,TRUE,110.19812654318,17.8732342359321,0.489744478957507
+"M2_physicochemical","DNA_ngul ~ Dia_num + Sitio + Temp_agua + pH + O2_mgL",45,9,36,TRUE,TRUE,108.98473958029,15.3662330710871,0.407349057683439
+"M3_nutrient","DNA_ngul ~ Dia_num + Sitio + Temp_agua + pH + O2_mgL + NH4_mgL +      Ntotal_mgL + Ptotal_mgL",45,12,33,TRUE,TRUE,78.705917823865,7.07447794824963,0.193425731214886
+"M4_interaction","DNA_ngul ~ Week + Sitio * (Temp_agua + Ptotal_mgL) + NH4_mgL +      Ntotal_mgL",45,23,22,TRUE,TRUE,77.0214141941426,4.22370586923119,0.175164919328723

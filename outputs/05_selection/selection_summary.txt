@@ -1,0 +1,3 @@
+Selected by AICc: M3_nutrient
+Selection is conditional on the candidate set and likelihood assumptions.
+Synthetic data only; diagnostic assessment remains necessary.

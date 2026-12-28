@@ -1,0 +1,151 @@
+M0_null
+
+Call:
+glm(formula = f, family = Gamma(link = "log"), data = d, na.action = na.fail, 
+    control = glm.control(maxit = 100))
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)   
+(Intercept)   0.2973     0.1059   2.807  0.00742 **
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Gamma family taken to be 0.5046238)
+
+    Null deviance: 19.672  on 44  degrees of freedom
+Residual deviance: 19.672  on 44  degrees of freedom
+AIC: 104.81
+
+Number of Fisher Scoring iterations: 5
+
+
+M1_spatiotemporal
+
+Call:
+glm(formula = f, family = Gamma(link = "log"), data = d, na.action = na.fail, 
+    control = glm.control(maxit = 100))
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)  
+(Intercept)  0.46750    0.23339   2.003   0.0522 .
+Dia_num      0.14656    0.10623   1.380   0.1755  
+SitioB      -0.09198    0.31455  -0.292   0.7715  
+SitioC      -0.36223    0.34013  -1.065   0.2934  
+SitioD      -0.21926    0.33037  -0.664   0.5108  
+SitioE      -0.33466    0.34114  -0.981   0.3326  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Gamma family taken to be 0.4897445)
+
+    Null deviance: 19.672  on 44  degrees of freedom
+Residual deviance: 17.873  on 39  degrees of freedom
+AIC: 110.2
+
+Number of Fisher Scoring iterations: 7
+
+
+M2_physicochemical
+
+Call:
+glm(formula = f, family = Gamma(link = "log"), data = d, na.action = na.fail, 
+    control = glm.control(maxit = 100))
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)  
+(Intercept)  0.10678    0.23275   0.459    0.649  
+Dia_num     -0.01845    0.11384  -0.162    0.872  
+SitioB       0.40512    0.31048   1.305    0.200  
+SitioC      -0.16397    0.33541  -0.489    0.628  
+SitioD       0.34646    0.33296   1.041    0.305  
+SitioE       0.01947    0.33596   0.058    0.954  
+Temp_agua    0.31621    0.12102   2.613    0.013 *
+pH          -0.09633    0.10834  -0.889    0.380  
+O2_mgL      -0.01527    0.10377  -0.147    0.884  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Gamma family taken to be 0.4073491)
+
+    Null deviance: 19.672  on 44  degrees of freedom
+Residual deviance: 15.366  on 36  degrees of freedom
+AIC: 108.98
+
+Number of Fisher Scoring iterations: 8
+
+
+M3_nutrient
+
+Call:
+glm(formula = f, family = Gamma(link = "log"), data = d, na.action = na.fail, 
+    control = glm.control(maxit = 100))
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.13253    0.16093   0.824 0.416129    
+Dia_num      0.13862    0.08011   1.730 0.092916 .  
+SitioB       0.17610    0.21623   0.814 0.421257    
+SitioC      -0.27600    0.23125  -1.193 0.241186    
+SitioD       0.18476    0.23472   0.787 0.436826    
+SitioE      -0.03474    0.23303  -0.149 0.882380    
+Temp_agua    0.18974    0.08390   2.261 0.030446 *  
+pH           0.01888    0.08090   0.233 0.816882    
+O2_mgL       0.06486    0.07211   0.899 0.374911    
+NH4_mgL      0.35215    0.07608   4.629 5.48e-05 ***
+Ntotal_mgL   0.01140    0.08141   0.140 0.889470    
+Ptotal_mgL   0.26927    0.07064   3.812 0.000572 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Gamma family taken to be 0.1934257)
+
+    Null deviance: 19.6724  on 44  degrees of freedom
+Residual deviance:  7.0745  on 33  degrees of freedom
+AIC: 78.706
+
+Number of Fisher Scoring iterations: 8
+
+
+M4_interaction
+
+Call:
+glm(formula = f, family = Gamma(link = "log"), data = d, na.action = na.fail, 
+    control = glm.control(maxit = 100))
+
+Coefficients:
+                   Estimate Std. Error t value Pr(>|t|)   
+(Intercept)       -0.572658   0.239890  -2.387  0.02600 * 
+WeekW2             0.006010   0.281431   0.021  0.98316   
+WeekW3             0.680396   0.281802   2.414  0.02452 * 
+WeekW4             0.203997   0.271058   0.753  0.45967   
+WeekW5             0.797430   0.290619   2.744  0.01185 * 
+WeekW6             0.714387   0.247626   2.885  0.00860 **
+WeekW7             0.848514   0.328066   2.586  0.01684 * 
+SitioB             0.359286   0.209165   1.718  0.09989 . 
+SitioC             0.022046   0.240299   0.092  0.92773   
+SitioD             0.258520   0.354307   0.730  0.47330   
+SitioE             0.280615   0.223032   1.258  0.22152   
+Temp_agua          0.565220   0.168182   3.361  0.00282 **
+Ptotal_mgL         0.152613   0.190495   0.801  0.43162   
+NH4_mgL            0.330173   0.088505   3.731  0.00116 **
+Ntotal_mgL        -0.026102   0.087491  -0.298  0.76824   
+SitioB:Temp_agua  -0.620005   0.243135  -2.550  0.01825 * 
+SitioC:Temp_agua  -0.468068   0.284388  -1.646  0.11400   
+SitioD:Temp_agua  -0.849404   0.280284  -3.031  0.00614 **
+SitioE:Temp_agua  -0.287869   0.251547  -1.144  0.26476   
+SitioB:Ptotal_mgL  0.008673   0.228314   0.038  0.97004   
+SitioC:Ptotal_mgL  0.369019   0.265157   1.392  0.17793   
+SitioD:Ptotal_mgL  0.287016   0.595021   0.482  0.63431   
+SitioE:Ptotal_mgL -0.176883   0.246734  -0.717  0.48098   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Gamma family taken to be 0.1751649)
+
+    Null deviance: 19.6724  on 44  degrees of freedom
+Residual deviance:  4.2237  on 22  degrees of freedom
+AIC: 77.021
+
+Number of Fisher Scoring iterations: 8
+
+

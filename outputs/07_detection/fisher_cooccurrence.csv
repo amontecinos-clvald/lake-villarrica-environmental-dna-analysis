@@ -1,0 +1,4 @@
+"target1","target2","odds_ratio","p_value","p_BH"
+"Bact16S","Dolicho_PCR",1.18293359822143,1,1
+"Bact16S","Microcystis_PCR",0.990219062187485,1,1
+"Dolicho_PCR","Microcystis_PCR",1.17224500243251,1,1

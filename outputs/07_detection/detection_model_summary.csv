@@ -1,0 +1,4 @@
+"target","n","detected","AIC","converged","full_rank","boundary","extreme_fitted"
+"Bact16S",45,31,61.2050616994273,TRUE,TRUE,FALSE,FALSE
+"Dolicho_PCR",45,27,53.350398695644,TRUE,TRUE,FALSE,FALSE
+"Microcystis_PCR",45,16,64.1403583204683,TRUE,TRUE,FALSE,FALSE
